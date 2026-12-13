@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -54,7 +53,7 @@ fun NasPanel(
     val sent = remember(videos, infos) { NasStore.sentAmong(ctx, videos) }
     val message = remember(infos) { NasStore.message(ctx) }
 
-    var showSettings by remember { mutableStateOf(false) }
+    var noAddress by remember { mutableStateOf(false) }
     var confirm by remember { mutableStateOf<List<VideoItem>?>(null) }
 
     // When an upload that we watched finishes, ask right away to clear the sent videos.
@@ -100,7 +99,7 @@ fun NasPanel(
             if (selected.isNotEmpty()) {
                 ActionButton(
                     "NASへ送る ${selected.size}件",
-                    { if (NasStore.server(ctx).isEmpty()) showSettings = true else confirm = selected },
+                    { if (BuildConfig.NAS_URL.isEmpty()) noAddress = true else confirm = selected },
                     Modifier.weight(1f),
                     NasColor,
                 )
@@ -113,7 +112,6 @@ fun NasPanel(
                 )
             }
             if (active != null) ActionButton("送信中止", { UploadWorker.cancel(ctx) })
-            ActionButton("NAS設定", { showSettings = true })
         }
     }
 
@@ -140,34 +138,12 @@ fun NasPanel(
         )
     }
 
-    if (showSettings) {
-        var address by remember { mutableStateOf(NasStore.server(ctx)) }
-        val valid = address.isBlank() || address.trim().startsWith("https://")
+    if (noAddress) {
         AlertDialog(
-            onDismissRequest = { showSettings = false },
-            title = { Text("NASの送信先") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("MyCloud を開くときのアドレスを入力します。Tailscale の接続が必要です。")
-                    OutlinedTextField(
-                        value = address,
-                        onValueChange = { address = it },
-                        singleLine = true,
-                        placeholder = { Text("https://…ts.net") },
-                        isError = !valid,
-                    )
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    {
-                        NasStore.setServer(ctx, address)
-                        showSettings = false
-                    },
-                    enabled = valid,
-                ) { Text("保存") }
-            },
-            dismissButton = { TextButton({ showSettings = false }) { Text("閉じる") } },
+            onDismissRequest = { noAddress = false },
+            title = { Text("送信先がありません") },
+            text = { Text("ビルドするPCの local.properties に nas.url を書いて、入れ直してください。") },
+            confirmButton = { TextButton({ noAddress = false }) { Text("閉じる") } },
         )
     }
 }

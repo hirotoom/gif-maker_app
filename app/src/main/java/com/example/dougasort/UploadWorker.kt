@@ -37,7 +37,7 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val ctx = applicationContext
-        val client = NasClient(NasStore.server(ctx))
+        val client = NasClient(BuildConfig.NAS_URL) // fixed at build time
         var done = 0
         var failed = 0
         var lastError = ""

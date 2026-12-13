@@ -16,6 +16,6 @@
 - 下部ボタンで、削除候補をまとめてゴミ箱へ（Android の確認あり、約30日で復元可能）
 
 ## NAS（MyCloud）への送信
-1. スマホの Tailscale を接続する。MyCloud のアドレスは、ビルドするPCの `local.properties` に `nas.url=https://…ts.net` と書いておくと最初から入る（下部の「NAS設定」で変更も可能）
+1. スマホの Tailscale を接続する。MyCloud のアドレスはアプリに固定で、ビルドするPCの `local.properties` に `nas.url=https://…ts.net` と書いて指定する
 2. 動画を選択して「NASへ送る」。分割して送り、回線が切れても続きから再開する
 3. PC 側で中身の一致を確認できた動画だけ、ゴミ箱へ移すか確認が出る（DougaSort のタグも引き継ぐ）

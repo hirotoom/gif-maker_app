@@ -27,17 +27,6 @@ object NasStore {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /**
-     * Server address, e.g. https://pc-name.tailnet.ts.net. An address saved on the phone wins;
-     * otherwise the one set at build time (nas.url in local.properties) is used.
-     */
-    fun server(ctx: Context): String =
-        prefs(ctx).getString("server", "").orEmpty().ifEmpty { BuildConfig.NAS_URL }
-
-    fun setServer(ctx: Context, value: String) {
-        prefs(ctx).edit().putString("server", value.trim().trimEnd('/')).apply()
-    }
-
     fun message(ctx: Context): String = prefs(ctx).getString("message", "") ?: ""
 
     fun setMessage(ctx: Context, value: String) {
