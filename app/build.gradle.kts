@@ -46,4 +46,7 @@ dependencies {
 
     implementation("androidx.media3:media3-exoplayer:1.4.1")
     implementation("androidx.media3:media3-ui:1.4.1")
+
+    // Keeps uploads to the NAS running (with a notification) and retries them after a lost connection.
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
 }

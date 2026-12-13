@@ -396,6 +396,7 @@ fun AppScreen(vm: MainViewModel) {
                     .padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
+                NasPanel(vm, selectedItems, onQueued = { selectedIds = emptySet() }, requestDelete = requestDelete)
                 if (selectedItems.isNotEmpty()) {
                     val ids = selectedItems.map { it.id }
                     val allDone = selectedItems.all { meta[it.id]?.status == Status.KEEP }
